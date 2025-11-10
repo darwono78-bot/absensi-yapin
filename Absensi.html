@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Guru & Murid YAPIN</title>
+    <style>
+        :root {
+            --primary-color: #006400; /* Hijau Tua */
+            --accent-color: #ffd700; /* Emas (Gold) */
+            --text-color: #333; 
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* BACKGROUND DARI KONTAK.HTML */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                linear-gradient(rgba(0, 40, 0, 0.9), rgba(0, 40, 0, 0.9)), 
+                url('background-masjid-hijau-3.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* HEADER DARI KONTAK.HTML */
+        header {
+            position: relative;
+            width: 100%;
+            max-width: 900px; 
+            background: rgba(0, 60, 0, 0.9);
+            text-align: center;
+            padding: 15px 10px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* LOGO UTAMA */
+        #logo-utama {
+            width: 50px; 
+            height: auto;
+            animation: fadeIn 1.5s ease-in;
+            filter: drop-shadow(0 0 10px gold);
+        }
+        
+        header h1 {
+            margin-top: 5px; 
+            font-size: 1.4em; 
+            color: #f8d77b;
+            text-shadow: 0 0 8px rgba(248, 215, 123, 0.7);
+        }
+
+        /* ORNAMEN POJOK (CSS) */
+        header .ornamen {
+            position: absolute;
+            width: 80px; 
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(255,215,0,0.6));
+            pointer-events: none;
+        }
+
+        .atas-kiri { top: 5px; left: 5px; transform: rotate(0deg); }
+        .atas-kanan { top: 5px; right: 5px; transform: scaleX(-1); }
+        
+        /* KODE BARU: ORNAMEN POJOK BAWAH */
+        .bawah-kiri { bottom: 5px; left: 5px; transform: scaleY(-1); }
+        .bawah-kanan { bottom: 5px; right: 5px; transform: rotate(180deg); }
+
+        /* MARQUEE STYLE */
+        .marq-style {
+            width: 100%;
+            max-width: 920px; 
+            margin-left: auto;
+            margin-right: auto;
+            
+            font-size: 1.1em;
+            color: #00FFCC;
+            text-shadow: 0 0 10px #00FFCC, 0 0 20px #009999;
+            font-weight: bold;
+            display: block;
+            padding: 10px 0;
+            background: rgba(0, 80, 0, 0.8);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* KONTEN UTAMA & CARD ABSENSI */
+        .main-wrapper {
+            width: 100%;
+            max-width: 800px; 
+            flex-grow: 1;
+            display: flex;
+            justify-content: center; 
+            align-items: flex-start; 
+            padding-top: 20px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 400px; 
+            background-color: white; 
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), var(--shadow); 
+            text-align: center;
+            color: var(--text-color); 
+            border: 2px solid gold; 
+        }
+
+        /* FOOTER */
+        .footer {
+            margin-top: auto; 
+            padding: 20px;
+            font-size: 0.9em;
+            color: #f8d77b; 
+            width: 100%;
+            max-width: 920px;
+            text-align: center;
+            background: rgba(0, 60, 0, 0.9);
+            border-top: 1.5px solid rgba(248, 215, 123, 0.3);
+            box-sizing: border-box;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KODE LAINNYA */
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        h1 { color: var(--primary-color); font-size: 1.8em; margin-bottom: 5px; }
+        p.date { font-size: 0.9em; color: #666; margin-bottom: 30px; }
+        .button-group { display: flex; flex-direction: column; gap: 15px; }
+        .btn { display: block; padding: 15px 20px; font-size: 1.1em; font-weight: bold; text-decoration: none; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); }
+        .btn-primary { background-color: var(--primary-color); color: white; border: 1px solid #005000; }
+        .btn-secondary { background-color: var(--accent-color); color: var(--primary-color); border: 1px solid #ccad00; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Ornamen Header.png" class="ornamen atas-kiri">
+    <img src="Ornamen Header.png" class="ornamen atas-kanan">
+    
+    <img src="Ornamen Header.png" class="ornamen bawah-kiri">
+    <img src="Ornamen Header.png" class="ornamen bawah-kanan">
+    
+    <img src="logo yayasan.png" alt="Logo Yayasan" id="logo-utama"> 
+    
+    <h1>Yayasan Pendidikan Islam Nurul Huda ( YAPIN )</h1>
+</header>
+
+<marquee behavior="alternate" scrollamount="4" class="marq-style">
+    <span>Disiplin adalah Kunci Keberhasilan - Absen Tepat Waktu - Cermin Integritas Diri.</span>
+</marquee>
+
+<div class="main-wrapper">
+    
+    <div class="container">
+        <h1>Pendaftaran Kehadiran</h1>
+        <p class="date" id="current-date">Senin, 10 November 2025</p> 
+
+        <div class="button-group">
+            <a href="https://bit.ly/DaftarHadirMuriddanGuruYAPIN" target="_blank" class="btn btn-primary">
+                KLIK UNTUK ABSENSI
+            </a>
+            
+            <a href="https://docs.google.com/spreadsheets/d/1OynwsNJf8B-xWHaOVC0GeUr4auSFDi46Jr1oTql2fKg/edit?usp=sharing" target="_blank" class="btn btn-secondary">
+                LIHAT REKAP ABSEN
+            </a>
+        </div>
+    </div>
+</div>
+<p>
+<div class="footer">
+    Sistem Absensi Digital YAPIN &copy; <span id="current-year">2025</span>
+</div>
+
+<script>
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const today = new Date().toLocaleDateString('id-ID', options);
+    document.getElementById('current-date').textContent = today;
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
